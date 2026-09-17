@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { FastingRing } from '../components/FastingRing';
+import { ProtocolGuide } from '../components/ProtocolGuide';
 import { ProtocolSelector } from '../components/ProtocolSelector';
 import { StageCard } from '../components/StageCard';
 import { useNow } from '../hooks/useNow';
 import { getStageForHour } from '../lib/stages';
-import { getGoalHours, getProtocolLabel } from '../lib/protocols';
+import { getGoalHours, getProtocol, getProtocolLabel } from '../lib/protocols';
 
 export function TimerPage({ data, startFast, endFast, setDefaultProtocol, setCustomHours }) {
   const { currentFast, settings } = data;
@@ -60,6 +61,8 @@ export function TimerPage({ data, startFast, endFast, setDefaultProtocol, setCus
       </button>
 
       {currentFast && <StageCard stage={stage} />}
+
+      <ProtocolGuide protocol={getProtocol(selectedProtocolId)} />
     </div>
   );
 }
