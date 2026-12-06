@@ -24,7 +24,7 @@ const TABS = [
 
 export function BottomNav({ activeTab, onChangeTab }) {
   return (
-    <nav className="fixed inset-x-0 bottom-0 border-t border-slate-800 bg-slate-950/95 backdrop-blur">
+    <nav className="fixed inset-x-0 bottom-0 border-t border-slate-800 bg-slate-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="mx-auto flex max-w-md">
         {TABS.map((tab) => {
           const isActive = tab.id === activeTab;

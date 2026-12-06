@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { FastingRing } from '../components/FastingRing';
+import { InstallGuide } from '../components/InstallGuide';
 import { ProtocolGuide } from '../components/ProtocolGuide';
 import { ProtocolSelector } from '../components/ProtocolSelector';
 import { StageCard } from '../components/StageCard';
@@ -63,6 +64,8 @@ export function TimerPage({ data, startFast, endFast, setDefaultProtocol, setCus
       {currentFast && <StageCard stage={stage} />}
 
       <ProtocolGuide protocol={getProtocol(selectedProtocolId)} />
+
+      <InstallGuide />
     </div>
   );
 }
